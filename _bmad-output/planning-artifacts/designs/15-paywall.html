@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveProof - Paywall</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            background: #f5f5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .iphone-frame {
+            width: 393px;
+            height: 852px;
+            background: #000;
+            border-radius: 55px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        .notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 45px;
+            overflow-y: auto;
+            position: relative;
+        }
+        .header {
+            padding: 48px 24px 24px 24px;
+        }
+        .title {
+            font-size: 34px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 17px;
+            color: #6B7280;
+        }
+        .pricing-cards {
+            padding: 0 16px 16px 16px;
+        }
+        .pricing-card {
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .best-value-badge {
+            position: absolute;
+            top: -12px;
+            right: 8px;
+            background: #F59E0B;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px 6px 0 0;
+        }
+        .annual-card {
+            background: linear-gradient(180deg, #2563EB 0%, #1E40AF 100%);
+            border: 3px solid #FBBF24;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+        }
+        .plan-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .price {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .equivalent {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 12px;
+        }
+        .popular-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .cta-button {
+            width: 100%;
+            height: 56px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .annual-card .plan-name,
+        .annual-card .price,
+        .annual-card .equivalent,
+        .annual-card .popular-badge {
+            color: #fff;
+        }
+        .annual-card .popular-badge {
+            color: #FDE68A;
+        }
+        .annual-button {
+            background: #fff;
+            color: #2563EB;
+        }
+        .standard-card {
+            background: #fff;
+            border: 2px solid #E5E7EB;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .standard-card .plan-name,
+        .standard-card .price {
+            color: #111827;
+        }
+        .standard-card .equivalent {
+            color: #6B7280;
+        }
+        .standard-button {
+            background: #F3F4F6;
+            color: #374151;
+        }
+        .feature-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #4B5563;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        .features-section {
+            padding: 32px 24px 16px 24px;
+        }
+        .features-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 17px;
+            color: #374151;
+        }
+        .checkmark {
+            color: #2563EB;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .footer {
+            padding: 24px;
+            text-align: center;
+        }
+        .restore-button {
+            color: #2563EB;
+            font-size: 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+        .legal-links {
+            color: #6B7280;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-frame">
+        <div class="notch"></div>
+        <div class="screen">
+            <div class="header">
+                <div class="title">Unlock Unlimited Scans</div>
+                <div class="subtitle">Choose the plan that works for you</div>
+            </div>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card annual-card">
+                    <div class="best-value-badge">BEST VALUE</div>
+                    <div class="plan-name">Annual</div>
+                    <div class="price">$19.99/year</div>
+                    <div class="equivalent">$1.67/month</div>
+                    <div class="popular-badge">⭐ Most popular</div>
+                    <button class="cta-button annual-button">Start Annual Plan</button>
+                </div>
+                
+                <div class="pricing-card standard-card">
+                    <div class="plan-name">Monthly</div>
+                    <div class="price">$3.99/month</div>
+                    <div class="equivalent">Billed monthly, cancel anytime</div>
+                    <button class="cta-button standard-button">Start Monthly Plan</button>
+                </div>
+                
+                <div class="pricing-card standard-card">
+                    <div class="plan-name">Lifetime</div>
+                    <div class="price">$29.99</div>
+                    <div class="equivalent">One-time purchase, yours forever</div>
+                    <div class="feature-label">✓ Best for frequent movers</div>
+                    <button class="cta-button standard-button" style="margin-top: 8px;">Buy Lifetime Access</button>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="features-title">All plans include:</div>
+                <div class="feature-item">
+                    <div class="checkmark">✓</div>
+                    <div>Unlimited lease scans</div>
+                </div>
+                <div class="feature-item">
+                    <div class="checkmark">✓</div>
+                    <div>Save unlimited leases</div>
+                </div>
+                <div class="feature-item">
+                    <div class="checkmark">✓</div>
+                    <div>iCloud sync across devices</div>
+                </div>
+                <div class="feature-item">
+                    <div class="checkmark">✓</div>
+                    <div>Export full reports as PDF</div>
+                </div>
+                <div class="feature-item">
+                    <div class="checkmark">✓</div>
+                    <div>Early access to new features</div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <button class="restore-button">Restore Purchases</button>
+                <div class="legal-links">Terms of Service • Privacy Policy</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+✅ Story 7.5: iCloud Sync Toggle (Pro Feature) - COMPLETE
+
+Implementation by: Amelia (iOS Developer)
+Date: 2026-02-28
+Status: Ready for QA Testing
+
+═══════════════════════════════════════════════════════════════
+
+SUMMARY
+-------
+Implemented Pro-only iCloud sync toggle in Settings that enables/disables 
+CloudKit synchronization for MoveProof leases across devices.
+
+═══════════════════════════════════════════════════════════════
+
+FILES CREATED
+-------------
+✅ MoveProof/Services/iCloudSyncService.swift
+   - Observable singleton service for iCloud sync management
+   - Checks iCloud account status using CloudKit
+   - Persists sync preference to UserDefaults
+   - Pro-gated sync enable/disable
+
+✅ MoveProofTests/iCloudSyncServiceTests.swift
+   - Unit tests for sync state management
+   - Tests UserDefaults persistence
+   - Tests iCloud account status checking
+
+✅ STORY_7.5_IMPLEMENTATION.md
+   - Comprehensive implementation documentation
+   - Testing instructions
+   - Known limitations and next steps
+
+FILES MODIFIED
+--------------
+✅ MoveProof/Models/UserDefaultsKey.swift
+   + Added: iCloudSyncEnabled key
+
+✅ MoveProof/Views/Settings/SettingsView.swift
+   + Added: iCloudSyncService environment object
+   + Added: iCloud Sync toggle in Storage section
+   + Added: Pro-gating and iCloud account checking
+   + Added: handleICloudSyncToggle() method
+   + Added: Toast notifications for sync enabled/disabled
+   + Added: iCloud Required alert
+   + Added: VoiceOver accessibility labels
+
+✅ MoveProof/MoveProofApp.swift
+   + Added: iCloudSyncService environment injection
+   + Added: sharedModelContainer with CloudKit configuration
+   + Added: Dynamic CloudKit enable/disable based on Pro + sync setting
+
+═══════════════════════════════════════════════════════════════
+
+ACCEPTANCE CRITERIA
+-------------------
+✅ Settings toggle for iCloud sync (Pro-only)
+✅ Disabled if isPro == false (gray, non-interactive)
+✅ Enabled if isPro == true AND signed into iCloud
+✅ Toggle state bound to UserDefaults: iCloudSyncEnabled
+✅ When ON: Initialize CloudKit sync (.automatic database)
+✅ When OFF: Stop CloudKit sync (.none database, keep local data)
+✅ If not signed into iCloud: Toggle disabled + helpful subtitle
+✅ Toast notifications: "iCloud sync enabled" / "disabled"
+✅ Haptic feedback on toggle
+✅ VoiceOver accessibility labels
+⏭️ Sync status label (Phase 2, optional)
+⏭️ Error retry UI (Phase 2, optional)
+
+═══════════════════════════════════════════════════════════════
+
+CLOUDKIT CONFIGURATION
+-----------------------
+✅ CloudKit entitlements configured in MoveProof.entitlements
+✅ Container ID: iCloud.com.kellyclaudeai.moveproof
+✅ XcodeGen project.yml configured with CloudKit capabilities
+✅ SwiftData ModelConfiguration with .automatic/.none cloudKitDatabase
+
+═══════════════════════════════════════════════════════════════
+
+TESTING NOTES
+-------------
+⚠️  CloudKit sync requires physical devices (not simulator)
+⚠️  Test with two devices signed into same iCloud account
+⚠️  Verify CloudKit container exists in App Store Connect
+
+Manual Test Cases:
+1. Free tier → Toggle disabled, "Requires Pro"
+2. Pro + No iCloud → Toggle disabled, "Sign in to iCloud..."
+3. Pro + iCloud → Toggle enabled, "Sync leases across devices"
+4. Enable sync → Toast + haptic + data syncs to other devices
+5. Disable sync → Toast + haptic + local data retained
+6. Persistence → Sync state survives app restart
+
+Unit Tests:
+Run: xcodebuild test -scheme MoveProof
+
+═══════════════════════════════════════════════════════════════
+
+DEPENDENCIES MET
+----------------
+✅ Epic 6 complete: PaywallService with isPro checking
+✅ Epic 1 complete: SwiftData models (Lease, LeaseScan)
+✅ Epic 8.1 complete: Settings screen UI
+
+═══════════════════════════════════════════════════════════════
+
+NEXT ACTIONS
+------------
+1. PL review implementation ⏳
+2. Kelly (QA) test on physical devices ⏳
+3. Verify CloudKit container in App Store Connect ⏳
+4. Test production CloudKit before TestFlight ⏳
+5. Phase 2: Sync status UI (optional) ⏳
+
+═══════════════════════════════════════════════════════════════
+
+READY FOR QA ✅

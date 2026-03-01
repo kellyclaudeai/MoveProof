@@ -1,0 +1,63 @@
+name: MoveProof
+options:
+  bundleIdPrefix: com.kellyclaudeai
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  SWIFT_VERSION: "6.0"
+  SWIFT_STRICT_CONCURRENCY: complete
+  ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+packages:
+  SwiftLintPlugin:
+    url: https://github.com/lukepistrol/SwiftLintPlugin
+    from: 0.57.0
+
+targets:
+  MoveProof:
+    type: application
+    platform: iOS
+    sources:
+      - MoveProof
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.kellyclaudeai.moveproof
+      INFOPLIST_FILE: MoveProof/Resources/Info.plist
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      DEVELOPMENT_TEAM: YOUR_TEAM_ID
+      CODE_SIGN_STYLE: Automatic
+    entitlements:
+      path: MoveProof/Resources/MoveProof.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.kellyclaudeai.moveproof
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.ubiquity-container-identifiers:
+          - iCloud.com.kellyclaudeai.moveproof
+    dependencies:
+      - package: SwiftLintPlugin
+        product: SwiftLintBuildToolPlugin
+
+  MoveProofTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - MoveProofTests
+    dependencies:
+      - target: MoveProof
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.kellyclaudeai.moveproof.tests
+
+  MoveProofUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - MoveProofUITests
+    dependencies:
+      - target: MoveProof
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.kellyclaudeai.moveproof.uitests
